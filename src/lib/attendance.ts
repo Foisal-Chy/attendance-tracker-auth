@@ -1,6 +1,6 @@
 import type { Course } from "@/types"
 
-// আজকের তারিখ "YYYY-MM-DD" আকারে (নিজের timezone অনুযায়ী)
+
 export function todayString(): string {
   const d = new Date()
   const mm = String(d.getMonth() + 1).padStart(2, "0")
@@ -15,7 +15,7 @@ export function getStats(course: Course) {
   return { total, present, absent: total - present, percent }
 }
 
-// প্রয়োজনীয় % এর নিচে আছে কিনা (পূর্ণসংখ্যা দিয়ে তুলনা, তাই ভুল হয় না)
+
 export function isAtRisk(course: Course): boolean {
   const { total, present } = getStats(course)
   return total > 0 && present * 100 < course.requiredPercent * total

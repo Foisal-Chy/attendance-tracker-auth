@@ -14,12 +14,12 @@ export default function AuthProvider({ children }: AuthProviderProps) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Firebase login/logout বদলালেই এই function চলে
+    
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser)
       setLoading(false)
     })
-    return unsubscribe // component মুছে গেলে listener বন্ধ (cleanup)
+    return unsubscribe 
   }, [])
 
   return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>

@@ -9,7 +9,7 @@ import NotFound from "@/pages/NotFound"
 
 export default function Tracker() {
   const { user } = useAuth()
-  // প্রতিটা user-এর data আলাদা key-তে থাকে (uid দিয়ে)
+  
   const storageKey = `attendance-tracker-${user?.uid}`
 
   const [courses, setCourses] = useState<Course[]>(() => {

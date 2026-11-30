@@ -8,7 +8,7 @@ import Signup from "@/pages/Signup"
 import Tracker from "@/Tracker"
 
 export default function App() {
-  // .env বসানো না থাকলে সাদা পেজের বদলে নির্দেশনা দেখাও
+ 
   if (!isFirebaseConfigured) return <SetupNeeded />
 
   return (
@@ -16,7 +16,7 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<PublicOnlyRoute><Login /></PublicOnlyRoute>} />
         <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />
-        {/* বাকি সব URL শুধু login করা user দেখতে পাবে */}
+        {}
         <Route path="/*" element={<ProtectedRoute><Tracker /></ProtectedRoute>} />
       </Routes>
     </AuthProvider>
