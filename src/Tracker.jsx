@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { Routes, Route } from "react-router-dom"
-import type { Course } from "@/types"
 import { useAuth } from "@/context/auth"
 import Dashboard from "@/pages/Dashboard"
 import AddCourse from "@/pages/AddCourse"
@@ -9,28 +8,22 @@ import NotFound from "@/pages/NotFound"
 
 export default function Tracker() {
   const { user } = useAuth()
-  
+  // প্রতিটা user-এর data আলাদা key-তে থাকে (uid দিয়ে)
   const storageKey = `attendance-tracker-${user?.uid}`
-
-  const [courses, setCourses] = useState<Course[]>(() => {
+  const [courses, setCourses] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(storageKey) || "[]")
     } catch {
       return []
     }
   })
-
   useEffect(() => {
     localStorage.setItem(storageKey, JSON.stringify(courses))
   }, [courses, storageKey])
-
-  const addCourse = (course: Course) => setCourses((prev) => [...prev, course])
-
-  const updateCourse = (updated: Course) =>
+  const addCourse = (course) => setCourses((prev) => [...prev, course])
+  const updateCourse = (updated) =>
     setCourses((prev) => prev.map((c) => (c.id === updated.id ? updated : c)))
-
-  const deleteCourse = (id: number) =>
-    setCourses((prev) => prev.filter((c) => c.id !== id))
+  const deleteCourse = (id) => setCourses((prev) => prev.filter((c) => c.id !== id))
 
   return (
     <Routes>

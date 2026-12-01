@@ -1,14 +1,9 @@
 import { Link } from "react-router-dom"
-import type { Course } from "@/types"
 import { getStats, isAtRisk } from "@/lib/attendance"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import ProgressBar from "@/components/ProgressBar"
 
-type CourseCardProps = {
-  course: Course
-}
-
-export default function CourseCard({ course }: CourseCardProps) {
+export default function CourseCard({ course }) {
   const { total, present, percent } = getStats(course)
   const risk = isAtRisk(course)
 

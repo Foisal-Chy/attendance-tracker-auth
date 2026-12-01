@@ -1,27 +1,20 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import type { Course } from "@/types"
 import { getStats, isAtRisk } from "@/lib/attendance"
 import PageLayout from "@/components/PageLayout"
 import StatCard from "@/components/StatCard"
 import CourseCard from "@/components/CourseCard"
 import { Button } from "@/components/ui/button"
 
-type DashboardProps = {
-  courses: Course[]
-}
-
 const FILTERS = ["All", "At risk", "Safe"]
 
-export default function Dashboard({ courses }: DashboardProps) {
+export default function Dashboard({ courses }) {
   const [filter, setFilter] = useState("All")
-
   // সব course মিলিয়ে মোট উপস্থিতি
   const totalClasses = courses.reduce((sum, c) => sum + getStats(c).total, 0)
   const totalPresent = courses.reduce((sum, c) => sum + getStats(c).present, 0)
   const overall = totalClasses === 0 ? 0 : Math.round((totalPresent / totalClasses) * 1000) / 10
   const riskCount = courses.filter(isAtRisk).length
-
   const visibleCourses = courses.filter((c) => {
     if (filter === "At risk") return isAtRisk(c)
     if (filter === "Safe") return !isAtRisk(c)

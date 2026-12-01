@@ -1,57 +1,40 @@
 import { useState } from "react"
-import type { FormEvent } from "react"
 import { useNavigate } from "react-router-dom"
-import type { Course } from "@/types"
 import PageLayout from "@/components/PageLayout"
 import FormField from "@/components/FormField"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
 
-type AddCourseProps = {
-  courses: Course[]
-  onAdd: (course: Course) => void
-}
-
-type Errors = { code?: string; name?: string; required?: string }
-
-export default function AddCourse({ courses, onAdd }: AddCourseProps) {
+export default function AddCourse({ courses, onAdd }) {
   const navigate = useNavigate()
-
   // controlled inputs: প্রতিটা field-এর জন্য একটা state
   const [code, setCode] = useState("")
   const [name, setName] = useState("")
   const [required, setRequired] = useState("75")
-  const [errors, setErrors] = useState<Errors>({})
-
-  const validate = (): Errors => {
-    const newErrors: Errors = {}
+  const [errors, setErrors] = useState({})
+  const validate = () => {
+    const newErrors = {}
     const trimmedCode = code.trim()
     const trimmedName = name.trim()
-
     if (!trimmedCode) newErrors.code = "Course code লিখতে হবে"
     else if (trimmedCode.length < 3) newErrors.code = "Code কমপক্ষে ৩ অক্ষরের হতে হবে"
     else if (courses.some((c) => c.code.toLowerCase() === trimmedCode.toLowerCase()))
       newErrors.code = "এই code আগেই যোগ করা আছে"
-
     if (!trimmedName) newErrors.name = "Course-এর নাম লিখতে হবে"
     else if (trimmedName.length < 2) newErrors.name = "নাম কমপক্ষে ২ অক্ষরের হতে হবে"
-
     const r = Number(required)
     if (!required) newErrors.required = "প্রয়োজনীয় % লিখতে হবে"
     else if (!Number.isInteger(r) || r < 1 || r > 100)
       newErrors.required = "১ থেকে ১০০ এর মধ্যে পূর্ণসংখ্যা দাও"
-
     return newErrors
   }
-
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
     const newErrors = validate()
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return // error থাকলে থামো
-
-    const course: Course = {
+    const course = {
       id: Date.now(),
       code: code.trim().toUpperCase(),
       name: name.trim(),

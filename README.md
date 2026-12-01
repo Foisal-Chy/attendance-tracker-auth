@@ -1,6 +1,6 @@
 # Attendance Tracker (with Firebase Authentication)
 
-React + Vite + TypeScript + Tailwind CSS + shadcn/ui + Firebase Authentication (Email/Password).
+React + Vite + JavaScript (JSX) + Tailwind CSS + shadcn/ui + Firebase Authentication (Email/Password).
 Sign up / log in, then track your course attendance. Each user's data is stored separately.
 
 ## Setup

@@ -1,11 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
 
-type StatCardProps = {
-  title: string
-  value: string | number
-}
-
-export default function StatCard({ title, value }: StatCardProps) {
+export default function StatCard({ title, value }) {
   return (
     <Card size="sm">
       <CardContent>

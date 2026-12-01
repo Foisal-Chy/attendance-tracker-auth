@@ -1,13 +1,7 @@
 import { useEffect } from "react"
-import type { ReactNode } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
-type AuthLayoutProps = {
-  title: string
-  children: ReactNode
-}
-
-export default function AuthLayout({ title, children }: AuthLayoutProps) {
+export default function AuthLayout({ title, children }) {
   useEffect(() => {
     document.title = `${title} | Attendance Tracker`
   }, [title])

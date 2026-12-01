@@ -1,9 +1,4 @@
-type ProgressBarProps = {
-  value: number // 0 - 100
-  danger?: boolean // true হলে লাল রং
-}
-
-export default function ProgressBar({ value, danger = false }: ProgressBarProps) {
+export default function ProgressBar({ value, danger = false }) {
   return (
     <div className="h-3 w-full overflow-hidden rounded-full bg-muted">
       <div

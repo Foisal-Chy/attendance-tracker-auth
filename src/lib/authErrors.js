@@ -1,7 +1,7 @@
 import { FirebaseError } from "firebase/app"
 
-
-export function getAuthErrorMessage(error: unknown): string {
+// Firebase-এর error code-কে সহজ বাংলা message বানায়
+export function getAuthErrorMessage(error) {
   if (error instanceof FirebaseError) {
     switch (error.code) {
       case "auth/email-already-in-use":

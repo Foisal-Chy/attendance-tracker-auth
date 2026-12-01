@@ -1,7 +1,6 @@
 import { useState } from "react"
-import type { FormEvent } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { createUserWithEmailAndPassword } from "firebase/auth"
+import { signInWithEmailAndPassword } from "firebase/auth"
 import { auth } from "@/lib/firebase"
 import { getAuthErrorMessage } from "@/lib/authErrors"
 import { isValidEmail } from "@/lib/validation"
@@ -11,42 +10,32 @@ import AlertBox from "@/components/AlertBox"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-type Errors = { email?: string; password?: string; confirm?: string }
-
-export default function Signup() {
+export default function Login() {
   const navigate = useNavigate()
-
+  // controlled inputs
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [confirm, setConfirm] = useState("")
-  const [errors, setErrors] = useState<Errors>({})
-  const [formError, setFormError] = useState("")
+  const [errors, setErrors] = useState({})
+  const [formError, setFormError] = useState("") // Firebase-এর error
   const [submitting, setSubmitting] = useState(false)
-
-  const validate = (): Errors => {
-    const newErrors: Errors = {}
+  const validate = () => {
+    const newErrors = {}
     if (!email.trim()) newErrors.email = "Email লিখতে হবে"
     else if (!isValidEmail(email)) newErrors.email = "সঠিক email দাও (যেমন name@mail.com)"
-
     if (!password) newErrors.password = "Password লিখতে হবে"
     else if (password.length < 6) newErrors.password = "Password কমপক্ষে ৬ অক্ষরের হতে হবে"
-
-    if (!confirm) newErrors.confirm = "Password আবার লিখতে হবে"
-    else if (confirm !== password) newErrors.confirm = "দুটো password মিলছে না"
     return newErrors
   }
-
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setFormError("")
     const newErrors = validate()
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
-
     setSubmitting(true)
     try {
-      await createUserWithEmailAndPassword(auth, email.trim(), password)
-      navigate("/") // account খুললে নিজে নিজেই login হয়ে যায়
+      await signInWithEmailAndPassword(auth, email.trim(), password)
+      navigate("/")
     } catch (error) {
       setFormError(getAuthErrorMessage(error))
     } finally {
@@ -55,7 +44,7 @@ export default function Signup() {
   }
 
   return (
-    <AuthLayout title="Create Account">
+    <AuthLayout title="Login">
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {formError && <AlertBox type="warning">{formError}</AlertBox>}
 
@@ -75,28 +64,18 @@ export default function Signup() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="কমপক্ষে ৬ অক্ষর"
-          />
-        </FormField>
-
-        <FormField label="Confirm password" htmlFor="confirm" error={errors.confirm}>
-          <Input
-            id="confirm"
-            type="password"
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
-            placeholder="আবার লেখো"
+            placeholder="••••••"
           />
         </FormField>
 
         <Button type="submit" className="w-full" disabled={submitting}>
-          {submitting ? "Please wait..." : "Sign up"}
+          {submitting ? "Please wait..." : "Login"}
         </Button>
 
         <p className="text-center text-sm">
-          আগে থেকেই account আছে?{" "}
-          <Link to="/login" className="font-medium text-primary underline">
-            Login
+          Account নেই?{" "}
+          <Link to="/signup" className="font-medium text-primary underline">
+            Sign up
           </Link>
         </p>
       </form>

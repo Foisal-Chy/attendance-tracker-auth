@@ -1,17 +1,11 @@
 import { useEffect } from "react"
-import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { signOut } from "firebase/auth"
 import { auth } from "@/lib/firebase"
 import { useAuth } from "@/context/auth"
 import { Button } from "@/components/ui/button"
 
-type PageLayoutProps = {
-  title: string
-  children: ReactNode
-}
-
-export default function PageLayout({ title, children }: PageLayoutProps) {
+export default function PageLayout({ title, children }) {
   const { user } = useAuth()
   useEffect(() => {
     document.title = `${title} | Attendance Tracker`
